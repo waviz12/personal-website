@@ -45,6 +45,9 @@
         "life": "Hobbies, achievements and activities.",
         "plans": "Where I am heading next.",
         "contact": "How to reach me, and my privacy statement."
+      },
+      "photo": {
+        "alt": "Portrait of Daniyar"
       }
     },
     "education": {
@@ -257,7 +260,24 @@
             }
           ]
         }
-      ]
+      ],
+      "gallery": {
+        "heading": "Photos",
+        "photos": {
+          "grappling": {
+            "alt": "Daniyar in a white gi and blue belt, resting against the wall of a grappling academy",
+            "caption": "After grappling training"
+          },
+          "grappling-partner": {
+            "alt": "Daniyar in a white gi with a training partner, sitting on the mat in front of the academy logo",
+            "caption": "With a training partner"
+          },
+          "gym": {
+            "alt": "Daniyar flexing in a gym mirror while a friend next to him takes a selfie",
+            "caption": "In the gym"
+          }
+        }
+      }
     },
     "plans": {
       "title": "Plans",

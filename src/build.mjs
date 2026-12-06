@@ -148,6 +148,7 @@ export async function build({ year = new Date().getFullYear() } = {}) {
   }
   checkContent(contents);
   const site = await readJson(path.join(ROOT, 'site.config.json'));
+  const photos = await readJson(path.join(ROOT, 'content', 'photos.json'));
 
   const languages = LANGUAGES.map((code) => ({ code, label: contents[code].meta.label }));
 
@@ -156,7 +157,7 @@ export async function build({ year = new Date().getFullYear() } = {}) {
   for (const lang of LANGUAGES) {
     for (const page of PAGES) {
       outputs.set(path.join(DIST, lang, `${page}.html`),
-        renderPage({ lang, page, content: contents[lang], languages, site, year }));
+        renderPage({ lang, page, content: contents[lang], languages, site, year, photos }));
     }
   }
   outputs.set(path.join(DIST, 'index.html'), renderRoot({ contents, languages, site }));

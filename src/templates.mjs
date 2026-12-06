@@ -237,19 +237,67 @@ function siteFooter({ t, site, year }) {
 /* Page bodies                                                         */
 /* ------------------------------------------------------------------ */
 
-function homeBody({ t }) {
+
+/* Simple line icons drawn for this site (original, MIT with the repo). Decorative: aria-hidden. */
+const ICON_PATHS = {
+  education: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
+  learning: '<path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M8 8h6M8 12h6"/>',
+  projects: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+  life: '<path d="M3 12h4l3-7 4 14 3-7h4"/>',
+  plans: '<path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/>',
+  contact: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+  person: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
+  code: '<path d="M9 8l-4 4 4 4M15 8l4 4-4 4"/>',
+  send: '<path d="M21 3L3 11l7 2 2 7z"/><path d="M10 13L21 3"/>',
+  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+};
+export function icon(name, className = 'icon') {
+  return `<svg class="${className}" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" `
+    + `fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON_PATHS[name]}</svg>`;
+}
+const LINK_ICONS = { 'linkedin.com': 'person', 'github.com': 'code', 't.me': 'send' };
+function linkIcon(href) {
+  if (/^mailto:/i.test(href)) return icon('contact');
+  const host = Object.keys(LINK_ICONS).find((h) => href.includes(h));
+  return icon(host ? LINK_ICONS[host] : 'arrow');
+}
+
+/** <img> for a photo from content/photos.json; alt text comes from the language file. */
+function photoImg(photos, id, alt, { eager = false } = {}) {
+  const photo = photos?.[id];
+  if (!photo) throw new Error(`photo "${id}" is missing from content/photos.json`);
+  return `<img src="../assets/img/${esc(photo.file)}" alt="${esc(alt)}" width="${Number(photo.width)}" `
+    + `height="${Number(photo.height)}" loading="${eager ? 'eager' : 'lazy'}" decoding="async">`;
+}
+
+function homeBody({ t, photos }) {
   const p = t.pages.index;
-  const highlights = p.highlights.map((h) => `    <li>${esc(h)}</li>`).join('\n');
+  const [eyebrow, ...rest] = p.highlights;
+  const highlights = rest.map((h) => `    <li>${esc(h)}</li>`).join('\n');
   const cards = PAGES.filter((page) => page !== 'index').map((page) => `    <li class="card reveal">
+      <span class="card-icon">${icon(page)}</span>
       <h3><a href="${page}.html">${esc(t.nav[page])}</a></h3>
       <p>${esc(p.cards[page])}</p>
+      ${icon('arrow', 'icon card-arrow')}
     </li>`).join('\n');
 
-  return `  <h1>${esc(p.h1)}</h1>
+  const photo = p.photo
+    ? `\n    <figure class="hero-photo">${photoImg(photos, 'portrait', p.photo.alt, { eager: true })}</figure>`
+    : '';
+  return `  <div class="hero">
+    <div class="hero-text">
+  <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>${esc(eyebrow)}</p>
+  <h1>${esc(p.h1)}</h1>
   <p class="lead">${esc(p.lead)}</p>
   <ul class="highlights">
 ${highlights}
   </ul>
+  <p class="hero-actions">
+    <a class="button" href="projects.html">${esc(t.nav.projects)}${icon('arrow')}</a>
+    <a class="button button-ghost" href="contact.html">${esc(t.nav.contact)}</a>
+  </p>
+    </div>${photo}
+  </div>
   <section class="section" aria-labelledby="explore-heading">
     <h2 id="explore-heading">${esc(t.ui.explore)}</h2>
     <ul class="cards">
@@ -274,7 +322,20 @@ ${parts.join('\n')}
       </article>`;
 }
 
-function sectionPageBody({ t, page }) {
+function galleryHtml(gallery, photos) {
+  const figures = Object.entries(gallery.photos).map(([id, ph]) => `      <figure class="photo reveal">
+        ${photoImg(photos, id, ph.alt)}
+        <figcaption>${esc(ph.caption)}</figcaption>
+      </figure>`).join('\n');
+  return `\n  <section class="section" aria-labelledby="gallery-heading">
+    <h2 id="gallery-heading">${esc(gallery.heading)}</h2>
+    <div class="photos">
+${figures}
+    </div>
+  </section>`;
+}
+
+function sectionPageBody({ t, page, photos }) {
   const p = t.pages[page];
   const sections = p.sections.map((section, i) => {
     const id = `section-${i + 1}`;
@@ -286,9 +347,13 @@ ${section.items.map((item) => itemHtml(item, t)).join('\n')}
   </section>`;
   }).join('\n');
 
-  return `  <h1>${esc(p.h1)}</h1>
-  <p class="lead">${esc(p.lead)}</p>
-${sections}`;
+  const gallery = p.gallery ? galleryHtml(p.gallery, photos) : '';
+  return `  <div class="page-head">
+    <span class="page-icon">${icon(page)}</span>
+    <h1>${esc(p.h1)}</h1>
+    <p class="lead">${esc(p.lead)}</p>
+  </div>
+${sections}${gallery}`;
 }
 
 function contactBody({ t }) {
@@ -303,7 +368,7 @@ function contactBody({ t }) {
 
   const links = p.links.map((link) => {
     const href = safeUrl(link.href);
-    return `      <li><a href="${esc(href)}">${esc(link.label)}</a> <span class="link-detail">${esc(displayUrl(href))}</span></li>`;
+    return `      <li><span class="link-icon">${linkIcon(href)}</span><a href="${esc(href)}">${esc(link.label)}</a> <span class="link-detail">${esc(displayUrl(href))}</span></li>`;
   }).join('\n');
 
   const privacy = p.privacy.map((line) => `      <li>${esc(line)}</li>`).join('\n');
@@ -316,8 +381,11 @@ function contactBody({ t }) {
       <p id="cf-${name}-error" class="field-error" aria-live="polite"></p>
     </div>`;
 
-  return `  <h1>${esc(p.h1)}</h1>
-  <p class="lead">${esc(p.lead)}</p>
+  return `  <div class="page-head">
+    <span class="page-icon">${icon('contact')}</span>
+    <h1>${esc(p.h1)}</h1>
+    <p class="lead">${esc(p.lead)}</p>
+  </div>
   <section class="section" aria-labelledby="links-heading">
     <h2 id="links-heading">${esc(p.linksHeading)}</h2>
     <ul class="contact-links">
@@ -361,15 +429,15 @@ ${field('message', '<textarea id="cf-message" name="message" rows="6" required><
  * @param {{url?:string, repo?:string}} args.site  site.config.json
  * @param {number} args.year       year shown in the footer
  */
-export function renderPage({ lang, page, content, languages, site = {}, year }) {
+export function renderPage({ lang, page, content, languages, site = {}, year, photos = {} }) {
   if (!PAGES.includes(page)) throw new Error(`renderPage(): unknown page "${page}"`);
   const t = content;
   const p = t.pages[page];
 
   let main;
-  if (page === 'index') main = homeBody({ t });
+  if (page === 'index') main = homeBody({ t, photos });
   else if (page === 'contact') main = contactBody({ t });
-  else main = sectionPageBody({ t, page });
+  else main = sectionPageBody({ t, page, photos });
 
   const scripts = '<script src="../assets/js/main.js" defer></script>\n'
     + (page === 'contact' ? '<script src="../assets/js/contact.js" type="module"></script>\n' : '');
