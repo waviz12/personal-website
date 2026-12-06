@@ -1,0 +1,18 @@
+TSIS #01 — Software Engineering
+Student: Sakenuly Daniyar
+
+Live Website: https://sakenulydaniyar.kesug.com
+GitHub Repository: https://github.com/waviz12/personal-website
+
+Demo instructions:
+1. Open the live website. You will see the language chooser (Kazakh, Russian, English).
+2. Select "English" to view the main page.
+3. Use the top menu to navigate through Education, Learning, Projects, Life, Plans, and Contact.
+4. Change the language to "Қазақша" or "Русский" using the top right switcher (the page will stay on the same section).
+5. Go to the Contact page and try submitting the form with an empty message or invalid email to see client-side validation.
+6. Resize the browser window to mobile size (e.g., 375px) to see the responsive menu (hamburger icon).
+7. Visit a non-existent page (e.g., /en/404-test) to see the custom 404 page.
+
+Known limitations: 
+- No server-side email sending (uses mailto: via visitor's email client).
+- No authentication (optional in the brief, skipped to protect privacy and focus on core features).
