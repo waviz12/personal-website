@@ -16,8 +16,9 @@ src/build.mjs             Build script: reads content, renders pages, writes dis
 src/templates.mjs         HTML templates (pure functions returning strings, everything escaped)
 src/assets/css/style.css  Styles (custom properties, mobile-first, dark mode, reduced motion)
 src/assets/js/main.js     Mobile menu, remembered language, reveal animations
-src/assets/js/validation.mjs  Pure contact-form validation (shared by browser and tests)
-src/assets/js/contact.mjs Contact form wiring (DOM only)
+src/assets/js/validation.js   Pure contact-form validation (ES module shared by browser and tests)
+src/assets/js/contact.js     Contact form wiring (DOM only)
+content/photos.json       Photo file names and sizes (alt texts live in the language files)
 src/static/               Files copied as-is to dist/ (.htaccess, favicon.svg, robots.txt)
 tests/*.test.mjs          node:test suites (build output, links, i18n parity, a11y, validation)
 docs/                     Requirements, design, diagrams, test evidence, AI evidence, report

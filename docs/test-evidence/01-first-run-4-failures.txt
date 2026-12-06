@@ -1,0 +1,275 @@
+
+> personal-website@0.1.0 test
+> node src/build.mjs && node --test tests/*.test.mjs
+
+Build OK in 59 ms: 23 HTML pages, 35 files, 480,307 bytes (469.0 KB) -> dist/
+▶ keyboard access (AC-15, FR-13)
+  ✔ language pages: the first focusable element is a skip link to #main (30.239513ms)
+  ✔ every page has exactly one <main id="main"> landmark (1.085964ms)
+  ✔ language pages: menu button has aria-expanded and aria-controls pointing to an existing id (AC-14) (13.900222ms)
+✔ keyboard access (AC-15, FR-13) (53.336427ms)
+▶ text alternatives (NFR-03)
+  ✔ every <img> has an alt attribute (1.418253ms)
+  ℹ 12 <img> elements checked
+  ✔ inline <svg> graphics are hidden from assistive technology or labelled (1.986714ms)
+  ✔ every link and button has an accessible name (4.489719ms)
+✔ text alternatives (NFR-03) (9.175345ms)
+▶ forms (AC-12)
+  ✔ every input/textarea/select has a <label for> with text (32.214916ms)
+  ✔ every form field has an error message container with aria-live (4.874706ms)
+  ℹ 9 form fields checked
+✔ forms (AC-12) (37.480267ms)
+▶ document structure
+  ✔ id attributes are unique on every page (6.857168ms)
+  ✔ heading levels start at h1 and never skip a level (16.151849ms)
+✔ document structure (23.304288ms)
+▶ generated pages (AC-03, FR-12)
+  ✔ 7 pages × 3 languages + dist/index.html + dist/404.html exist (exact file-name case) (19.062749ms)
+  ✔ dist/ contains no other HTML pages (2.981033ms)
+✔ generated pages (AC-03, FR-12) (23.572675ms)
+▶ document head (AC-02, AC-04)
+  ✔ <meta charset="utf-8"> is the first element in <head> and within the first 1024 bytes (19.785196ms)
+  ✔ <html lang> matches the language folder (root and 404 pages: one of kk/ru/en) (0.969407ms)
+  ✔ exactly one non-empty <h1> per page (1.926364ms)
+  ✔ <title> is present, non-empty and unique across all pages (1.360733ms)
+  ✔ <title> contains the owner name in the page language (AC-02) (0.90453ms)
+  ✖ meta description is present, non-empty and unique across all pages (2.324828ms)
+  ✔ Content-Security-Policy <meta> is present in <head>, with default-src and without unsafe-* (3.747254ms)
+✖ document head (AC-02, AC-04) (32.079637ms)
+▶ no inline code (CSP, AGENTS.md)
+  ✔ every <script> has a src and no inline code (3.087749ms)
+  ✔ no style= attributes and no <style> elements (15.353931ms)
+  ✔ no inline event handlers (on*=) and no javascript: URLs (66.244526ms)
+✔ no inline code (CSP, AGENTS.md) (87.423627ms)
+▶ page weight (NFR-06)
+  ✖ each page + its CSS/JS/icons is smaller than 150 KB (94.989966ms)
+  ℹ heaviest page: kk/life.html = 268.5 KB of 150 KB
+✖ page weight (NFR-06) (95.233339ms)
+▶ content/{kk,ru,en}.json parity (R3)
+  ✔ kk.json and ru.json have the same key paths, value types and array lengths as en.json (15.31576ms)
+  ✔ meta.lang of each file matches its file name (0.568237ms)
+  ✔ no empty or whitespace-only strings (2.414523ms)
+  ✔ kk/ru strings identical to en are only allow-listed proper names or technical names (3.025098ms)
+✔ content/{kk,ru,en}.json parity (R3) (23.275599ms)
+▶ Kazakh text (NFR-08)
+  ✔ every Kazakh page contains Kazakh-specific letters (ә ғ қ ң ө ұ ү һ і) in <main> (18.733341ms)
+✔ Kazakh text (NFR-08) (18.982767ms)
+▶ local links and assets (R5: case-sensitive Linux host)
+  ✔ every relative href/src in every page resolves to an existing dist/ file with exact case (190.802803ms)
+  ✔ #fragment links point to an existing id in the target page (52.004253ms)
+  ✔ module imports in dist JS and url()/@import in dist CSS resolve with exact case (5.203982ms)
+✔ local links and assets (R5: case-sensitive Linux host) (251.371713ms)
+▶ language switcher (AC-03, FR-03)
+  ✔ every language page links to the same page in the two other languages (12.935596ms)
+✔ language switcher (AC-03, FR-03) (13.16785ms)
+▶ main navigation (FR-13, NFR-02)
+  ✔ nav has 7 links, one to each page in the same language (4.529911ms)
+  ✔ exactly one nav link has aria-current="page" and it is the current page (8.40368ms)
+✔ main navigation (FR-13, NFR-02) (26.402059ms)
+▶ external links
+  ✔ external links use https (7.256316ms)
+  ✖ external links have rel="noopener noreferrer" (4.336352ms)
+✖ external links (12.024508ms)
+▶ special pages
+  ✔ 404 page links to the three home pages (AC-16) (0.831384ms)
+  ✔ root language chooser links to the three home pages (FR-04) (1.00875ms)
+✔ special pages (2.18552ms)
+▶ detector self-tests
+  ✔ phone detector finds phone numbers and ignores ordinary numbers on the site (2.762243ms)
+  ✔ grade detector finds GPA/grade claims and ignores the privacy disclaimers (1.787302ms)
+✔ detector self-tests (6.168396ms)
+▶ no private data or fabricated content (R1, R2)
+  ✔ no phone-number-like patterns in content or in dist/ (22.74148ms)
+  ✔ no "lorem", "TODO", "FIXME" or "placeholder" text in content or in dist/ (23.913528ms)
+  ✔ "example.com" appears only inside the e-mail validation message (18.217677ms)
+  ✔ no GPA or grade claims in content or on any page (11.482729ms)
+✔ no private data or fabricated content (R1, R2) (76.914815ms)
+▶ no third parties (NFR-04)
+  ✔ href/src URLs point only to linkedin.com, github.com, t.me or mailto: (56.536137ms)
+  ✔ scripts, styles, icons and images are loaded only from the site itself (37.045207ms)
+  ✔ scripts send nothing to any server and set no cookies (AC-13) (1.002413ms)
+  ✔ mailto: links go only to the published contact address (2.160991ms)
+✔ no third parties (NFR-04) (97.361025ms)
+▶ validateContact: required fields
+  ✔ all fields empty -> three "required" errors (6.182836ms)
+  ✔ missing input (undefined, null, {}) -> three "required" errors (2.119204ms)
+  ✔ whitespace-only fields (spaces, tabs, newlines, no-break space) count as empty (1.308904ms)
+  ✔ a fully valid form -> valid: true and no errors (0.565955ms)
+✔ validateContact: required fields (12.624697ms)
+▶ validateContact: e-mail format
+  ✔ invalid (no @): "name.example.com" -> emailInvalid (0.69284ms)
+  ✔ invalid (nothing after @ (no domain)): "name@" -> emailInvalid (0.737758ms)
+  ✔ invalid (no top-level domain): "name@example" -> emailInvalid (0.623673ms)
+  ✔ invalid (empty local part): "@example.com" -> emailInvalid (2.423826ms)
+  ✔ invalid (empty domain label): "name@.example.com" -> emailInvalid (0.649491ms)
+  ✔ invalid (double dot in domain): "name@example..com" -> emailInvalid (0.542054ms)
+  ✔ invalid (trailing dot): "name@example.com." -> emailInvalid (0.332495ms)
+  ✔ invalid (space in local part): "na me@example.com" -> emailInvalid (0.089343ms)
+  ✔ invalid (space in domain): "name@exa mple.com" -> emailInvalid (0.0789ms)
+  ✔ invalid (two @): "name@@example.com" -> emailInvalid (0.074835ms)
+  ✔ invalid (second @ in domain): "a@b@example.com" -> emailInvalid (0.068292ms)
+  ✔ valid: "name@example.com" (0.138077ms)
+  ✔ valid: "first.last+tag@mail.example.kz" (0.078012ms)
+  ✔ valid: "USER@EXAMPLE.COM" (0.068838ms)
+  ✔ valid: "  padded@example.com  " (10.381174ms)
+✔ validateContact: e-mail format (18.33865ms)
+▶ validateContact: lengths
+  ✔ message shorter than 10 characters -> messageShort (0.295183ms)
+  ✔ message length is measured after trimming (0.125663ms)
+  ✔ message of exactly 10 characters is accepted (0.114278ms)
+  ✔ name: 100 characters accepted, 101 -> tooLong (0.467789ms)
+  ✔ e-mail: 254 characters accepted, 255 -> tooLong (0.175661ms)
+  ✔ message: 2000 characters accepted, 2001 -> tooLong (0.195827ms)
+  ✔ emoji and other astral symbols count as one character each (0.204872ms)
+✔ validateContact: lengths (1.90247ms)
+▶ validateContact: Kazakh and Cyrillic input
+  ✔ Kazakh name and message are accepted (0.367943ms)
+  ✔ Russian name and message are accepted (0.406704ms)
+  ✔ ten Kazakh letters are a long-enough message (0.140621ms)
+✔ validateContact: Kazakh and Cyrillic input (1.076234ms)
+▶ validateContact: translated messages (AC-12)
+  ✔ every error code has a non-empty message in kk, ru and en (2.481704ms)
+✔ validateContact: translated messages (AC-12) (2.60906ms)
+▶ buildMailto: structure
+  ✔ recipient is kept readable and followed by exactly subject and body (0.853841ms)
+  ✔ body = message, blank line, name, e-mail (CRLF line breaks) (0.647056ms)
+  ✔ line breaks in the message become %0D%0A (RFC 6068) (0.308232ms)
+  ✔ spaces are %20 (not "+") and "+" is %2B (0.180309ms)
+  ✔ invalid recipient throws (0.765827ms)
+✔ buildMailto: structure (3.068394ms)
+▶ buildMailto: Kazakh/Cyrillic encoding
+  ✔ Kazakh letters are percent-encoded as UTF-8 (0.389039ms)
+  ✔ the URL is pure printable ASCII without spaces (0.357512ms)
+  ✔ Cyrillic subject, name and message decode back to the original text (0.218119ms)
+✔ buildMailto: Kazakh/Cyrillic encoding (1.166473ms)
+▶ buildMailto: header injection
+  ✔ newlines in the subject cannot add header fields (0.318443ms)
+  ✖ the decoded subject contains no line breaks (4.339386ms)
+  ✔ "&bcc=" in the subject stays inside the subject (0.497935ms)
+  ✔ visitor input (name, e-mail, message) cannot add header fields (0.451704ms)
+✖ buildMailto: header injection (5.966863ms)
+ℹ tests 90
+ℹ suites 26
+ℹ pass 86
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 852.733591
+
+✖ failing tests:
+
+test at tests/build.test.mjs:131:3
+✖ meta description is present, non-empty and unique across all pages (2.324828ms)
+  AssertionError [ERR_ASSERTION]: meta descriptions — 1 problem(s):
+    - same meta description on en/index.html, index.html: "Sakenuly Daniyar — third-year Information Systems student at KBTU in Almaty: education, projects, interests and plans."
+      at assertNoProblems (file:///Users/daniyartanerbergen/tsis1-personal-website/tests/helpers.mjs:376:10)
+      at TestContext.<anonymous> (file:///Users/daniyartanerbergen/tsis1-personal-website/tests/build.test.mjs:147:5)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'fail',
+    diff: 'simple'
+  }
+
+test at tests/build.test.mjs:230:3
+✖ each page + its CSS/JS/icons is smaller than 150 KB (94.989966ms)
+  AssertionError [ERR_ASSERTION]: page weight — 3 problem(s):
+    - kk/life.html: 268.5 KB (favicon.svg, assets/css/style.css, assets/js/main.js, assets/img/grappling.jpg, assets/img/grappling-partner.jpg, assets/img/gym.jpg)
+    - ru/life.html: 268.3 KB (favicon.svg, assets/css/style.css, assets/js/main.js, assets/img/grappling.jpg, assets/img/grappling-partner.jpg, assets/img/gym.jpg)
+    - en/life.html: 267.2 KB (favicon.svg, assets/css/style.css, assets/js/main.js, assets/img/grappling.jpg, assets/img/grappling-partner.jpg, assets/img/gym.jpg)
+      at assertNoProblems (file:///Users/daniyartanerbergen/tsis1-personal-website/tests/helpers.mjs:376:10)
+      at TestContext.<anonymous> (file:///Users/daniyartanerbergen/tsis1-personal-website/tests/build.test.mjs:242:5)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.start (node:internal/test_runner/test:1000:17)
+      at node:internal/test_runner/test:1513:71
+      at node:internal/per_context/primordials:466:82
+      at new Promise (<anonymous>)
+      at new SafePromise (node:internal/per_context/primordials:435:3)
+      at node:internal/per_context/primordials:466:9 {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'fail',
+    diff: 'simple'
+  }
+
+test at tests/links.test.mjs:167:3
+✖ external links have rel="noopener noreferrer" (4.336352ms)
+  AssertionError [ERR_ASSERTION]: external links without rel="noopener noreferrer" — 30 problem(s):
+    - kk/index.html: https://github.com/waviz12/personal-website (rel="")
+    - kk/education.html: https://github.com/waviz12/personal-website (rel="")
+    - kk/learning.html: https://github.com/waviz12/personal-website (rel="")
+    - kk/projects.html: https://github.com/waviz12/personal-website (rel="")
+    - kk/life.html: https://github.com/waviz12/personal-website (rel="")
+    - kk/plans.html: https://github.com/waviz12/personal-website (rel="")
+    - kk/contact.html: https://www.linkedin.com/in/%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%D1%80-%D1%81%D0%B0%D0%BA%D0%B5%D0%BD%D1%83%D0%BB%D1%8B-8019093b7 (rel="")
+    - kk/contact.html: https://github.com/waviz12 (rel="")
+    - kk/contact.html: https://t.me/Daniyar1w (rel="")
+    - kk/contact.html: https://github.com/waviz12/personal-website (rel="")
+    - ru/index.html: https://github.com/waviz12/personal-website (rel="")
+    - ru/education.html: https://github.com/waviz12/personal-website (rel="")
+    - ru/learning.html: https://github.com/waviz12/personal-website (rel="")
+    - ru/projects.html: https://github.com/waviz12/personal-website (rel="")
+    - ru/life.html: https://github.com/waviz12/personal-website (rel="")
+    - ru/plans.html: https://github.com/waviz12/personal-website (rel="")
+    - ru/contact.html: https://www.linkedin.com/in/%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%D1%80-%D1%81%D0%B0%D0%BA%D0%B5%D0%BD%D1%83%D0%BB%D1%8B-8019093b7 (rel="")
+    - ru/contact.html: https://github.com/waviz12 (rel="")
+    - ru/contact.html: https://t.me/Daniyar1w (rel="")
+    - ru/contact.html: https://github.com/waviz12/personal-website (rel="")
+    - en/index.html: https://github.com/waviz12/personal-website (rel="")
+    - en/education.html: https://github.com/waviz12/personal-website (rel="")
+    - en/learning.html: https://github.com/waviz12/personal-website (rel="")
+    - en/projects.html: https://github.com/waviz12/personal-website (rel="")
+    - en/life.html: https://github.com/waviz12/personal-website (rel="")
+    - en/plans.html: https://github.com/waviz12/personal-website (rel="")
+    - en/contact.html: https://www.linkedin.com/in/%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%D1%80-%D1%81%D0%B0%D0%BA%D0%B5%D0%BD%D1%83%D0%BB%D1%8B-8019093b7 (rel="")
+    - en/contact.html: https://github.com/waviz12 (rel="")
+    - en/contact.html: https://t.me/Daniyar1w (rel="")
+    - en/contact.html: https://github.com/waviz12/personal-website (rel="")
+      at assertNoProblems (file:///Users/daniyartanerbergen/tsis1-personal-website/tests/helpers.mjs:376:10)
+      at TestContext.<anonymous> (file:///Users/daniyartanerbergen/tsis1-personal-website/tests/links.test.mjs:171:5)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1515:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'fail',
+    diff: 'simple'
+  }
+
+test at tests/validation.test.mjs:233:3
+✖ the decoded subject contains no line breaks (4.339386ms)
+  AssertionError [ERR_ASSERTION]: decoded subject: "Hello\r\nBcc: spy@evil.test"
+      at TestContext.<anonymous> (file:///Users/daniyartanerbergen/tsis1-personal-website/tests/validation.test.mjs:235:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1515:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Hello\r\nBcc: spy@evil.test',
+    expected: /[\r\n]/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }

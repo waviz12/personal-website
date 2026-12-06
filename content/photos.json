@@ -1,6 +1,6 @@
 {
-  "portrait": { "file": "portrait.jpg", "width": 720, "height": 960 },
-  "grappling": { "file": "grappling.jpg", "width": 720, "height": 960 },
-  "grappling-partner": { "file": "grappling-partner.jpg", "width": 720, "height": 960 },
-  "gym": { "file": "gym.jpg", "width": 720, "height": 960 }
+  "portrait": { "file": "portrait.webp", "width": 720, "height": 960 },
+  "grappling": { "file": "grappling.webp", "width": 720, "height": 960 },
+  "grappling-partner": { "file": "grappling-partner.webp", "width": 720, "height": 960 },
+  "gym": { "file": "gym.webp", "width": 720, "height": 960 }
 }

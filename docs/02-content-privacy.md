@@ -20,8 +20,15 @@ Every visible text lives in `content/kk.json`, `content/ru.json`, `content/en.js
 | C11 | Monogram logo / favicon "SD" (SVG) | All | — | — | — | Drawn in SVG code for this site | Sakenuly Daniyar, MIT |
 | C12 | Line icons (menu, external link) | All | — | — | — | Inline SVG written for this site | Sakenuly Daniyar, MIT |
 | C13 | Fonts | All | — | — | — | Visitor's system fonts — no font files shipped | n/a |
+| C14 | Photo `portrait.jpg` — selfie portrait | Home | alt ✔ | alt ✔ | alt ✔ | Student's own phone photo | Sakenuly Daniyar |
+| C15 | Photo `grappling.jpg` — student alone in a gi at a grappling academy | Life | alt+caption ✔ | ✔ | ✔ | Student's photo (taken at training) | Sakenuly Daniyar |
+| C16 | Photo `grappling-partner.jpg` — student with a training partner | Life | ✔ | ✔ | ✔ | Student's photo | Sakenuly Daniyar; shows another person (see §2) |
+| C17 | Photo `gym.jpg` — mirror selfie in the gym with a friend | Life | ✔ | ✔ | ✔ | Photo taken by the friend shown in it | Sakenuly Daniyar / the friend; shows another person (see §2) |
 
-**Photographs:** none are published (decision: no private photos means no need for an authenticated area).
+**Photographs:** four photos chosen by the student are published (C14–C17). A fifth photo (a meetup with about ten
+people) was **rejected**, because permission from everyone in it could not be obtained. All photos were resized to
+720 px and re-encoded without metadata (no EXIF/GPS location; the originals had no EXIF either). Gym and academy
+logos visible in the background are incidental and are not used as the site's branding.
 **Certificates / documents:** none are published.
 **External items:** only links to the student's own public profiles and the public source repository. No third-party images, logos or texts are copied.
 
@@ -40,19 +47,21 @@ Every visible text lives in `content/kk.json`, `content/ru.json`, `content/en.js
 | Student ID, IIN/national ID, date of birth | Omitted | Private identifiers |
 | Phone number | Omitted | Forbidden by the brief; Telegram username is used instead |
 | Home address | Omitted | Forbidden by the brief |
-| Photos of the student or of other people | Omitted | Not needed; avoids consent and copyright questions |
+| Photos of the student (C14, C15) | Public | Chosen by the student |
+| Photos that also show other people (C16 training partner, C17 friend) | Public, with consent | Published at the student's request; the student is responsible for the consent of the people shown (brief: "obtain permission before publishing … photographs about another person"). The people are not named. |
+| Group photo from a meetup | Omitted | Too many other people; no permission |
 | Names of teammates (Databridge) or teachers | Omitted | Other people's data — no permission requested, so not published |
 | Brickly prototype URL and source code | Private | Product is in development; link shared on request only |
 | Hosting, GitHub and e-mail account passwords | Private | Never stored in the repository or in submissions |
 
-**Other people:** the site mentions no other person by name and shows no photos of other people, so no permission was needed. The Databridge project is described as a *team project* without claiming the whole result.
+**Other people:** the site names no other person. Two photos show other people (C16, C17); they are published only with their consent, without names, and can be removed on request. The Databridge project is described as a *team project* without claiming the whole result.
 
 ## 3. Privacy and ethical risk assessment
 
 | Risk | What could go wrong | Likelihood | Impact | Controls applied |
 |------|--------------------|-----------|--------|------------------|
-| Oversharing | Publishing phone, address, grades, ID or family details that can be misused (doxxing, social engineering) | Medium | High | Classification table above; no phone/address/grades/photos; automated test fails the build if a phone-number-like pattern appears in the output |
-| Copyright | Using photos, icons, fonts or texts from the internet without licence | Low | Medium | No third-party assets; icons and favicon are original SVG; system fonts only; MIT licence for code, © for personal content |
+| Oversharing | Publishing phone, address, grades, ID or family details that can be misused (doxxing, social engineering); photo metadata revealing location; photos revealing a regular training place | Medium | High | Classification table above; no phone/address/grades; photo metadata stripped; no home or campus photos; automated test fails the build if a phone-number-like pattern appears in the output |
+| Copyright | Using photos, icons, fonts or texts from the internet without licence | Low | Medium | Only the student's own photos; icons and favicon are original SVG; system fonts only; MIT licence for code, © for personal content |
 | False claims | AI writing achievements or skills that are not true ("award-winning", invented certificates, inflated roles) | High | High | All facts given by the student; achievements are modest and verifiable; roles stated only where known; agentic review asked to flag unverifiable claims; placeholder/fabrication word check in tests |
 | Bias in generated text | AI text that is boastful, gendered, culturally inappropriate, or weaker in Kazakh than in English | Medium | Medium | Student reviewed all three languages; same structure and terminology across languages; neutral professional tone; no comparisons with other people |
 | Account security | Hosting, GitHub or e-mail account taken over → site defaced or used for phishing | Medium | High | Unique strong passwords + 2FA on GitHub and e-mail; no credentials in repository or in submission; no login on the site, so no user passwords to leak |
