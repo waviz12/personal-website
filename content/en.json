@@ -1,0 +1,268 @@
+{
+  "meta": { "lang": "en", "label": "English", "short": "EN", "locale": "en_US" },
+  "owner": "Sakenuly Daniyar",
+  "ui": {
+    "skip": "Skip to main content",
+    "menu": "Menu",
+    "close": "Close menu",
+    "languageLabel": "Choose language",
+    "navLabel": "Main navigation",
+    "footer": "Built with an AI coding assistant and reviewed by me. No cookies, no trackers.",
+    "repo": "Source code",
+    "explore": "Explore",
+    "chooseLanguage": "Choose your language",
+    "external": "opens in a new tab"
+  },
+  "nav": {
+    "index": "Home",
+    "education": "Education",
+    "learning": "Learning",
+    "projects": "Projects",
+    "life": "Life",
+    "plans": "Plans",
+    "contact": "Contact"
+  },
+  "pages": {
+    "index": {
+      "title": "Home",
+      "description": "Sakenuly Daniyar — third-year Information Systems student at KBTU in Almaty: education, projects, interests and plans.",
+      "h1": "Hi, I'm Daniyar",
+      "lead": "I am a third-year Information Systems student at Kazakh-British Technical University (KBTU) in Almaty. I build software products, learn how startups grow, and train in the gym and on the wrestling mat.",
+      "highlights": [
+        "KBTU · Information Systems · 3rd year",
+        "Building my own product — Brickly",
+        "Gym and wrestling, three times a week each"
+      ],
+      "cards": {
+        "education": "KBTU, my major and my school.",
+        "learning": "Subjects I studied and what I did in them.",
+        "projects": "Things I built — evidence of my skills.",
+        "life": "Hobbies, achievements and activities.",
+        "plans": "Where I am heading next.",
+        "contact": "How to reach me, and my privacy statement."
+      }
+    },
+    "education": {
+      "title": "Education",
+      "description": "Education of Sakenuly Daniyar: Information Systems at KBTU and Gymnasium No. 130 in Almaty.",
+      "h1": "Education",
+      "lead": "My path from a gymnasium in Almaty to an engineering university.",
+      "sections": [
+        {
+          "heading": "University",
+          "items": [
+            {
+              "title": "Kazakh-British Technical University (KBTU)",
+              "meta": "Almaty · Bachelor's programme · 3rd year",
+              "text": "I study Information Systems: how organisations collect, store and use data, and how software that supports them is analysed, designed, built and tested.",
+              "tags": ["Information Systems", "Software engineering", "Databases", "Business analysis"]
+            }
+          ]
+        },
+        {
+          "heading": "School",
+          "items": [
+            {
+              "title": "Gymnasium No. 130",
+              "meta": "Almaty · secondary education",
+              "text": "My secondary school before KBTU, where I prepared for university entrance."
+            }
+          ]
+        }
+      ]
+    },
+    "learning": {
+      "title": "Learning portfolio",
+      "description": "Selected KBTU subjects of Sakenuly Daniyar with short descriptions of the work done in each.",
+      "h1": "Learning portfolio",
+      "lead": "Selected subjects and what I actually did in them. Grades are intentionally not published.",
+      "sections": [
+        {
+          "heading": "Current semester (autumn 2026)",
+          "items": [
+            {
+              "title": "Software Engineering",
+              "text": "Requirements, UML, testing, risk management and deployment through practical assignments, for example an AI-assisted audit of a Python expense-tracker. This website is the course's TSIS #01."
+            },
+            {
+              "title": "AI-Driven Software Engineering",
+              "text": "Weekly practices on a Smart Campus room-availability app: AGENTS.md instruction files, automated test suites, refactoring with AI agents and a comparison of vibe-coding tools."
+            },
+            {
+              "title": "Basics of Information Systems",
+              "text": "Business cases and entity–relationship (E-R) data modelling."
+            },
+            {
+              "title": "Startup course",
+              "text": "Lean Canvas, customer problems and a pitch — applied to my own product, Brickly."
+            }
+          ]
+        },
+        {
+          "heading": "Earlier semesters",
+          "items": [
+            {
+              "title": "Object-Oriented Programming",
+              "text": "Design of a university CRM system: use-case and class diagrams written in PlantUML."
+            },
+            {
+              "title": "Web Development",
+              "text": "Team project “Databridge”, an online grocery store with an Angular front end, a Django REST Framework back end and JWT authentication."
+            },
+            {
+              "title": "Machine Learning",
+              "text": "Final project: a stroke-risk prediction pipeline in Python — data exploration, feature engineering, class balancing, model training and evaluation."
+            }
+          ]
+        }
+      ]
+    },
+    "projects": {
+      "title": "Projects",
+      "description": "Projects by Sakenuly Daniyar: Brickly startup, Smart Campus, Databridge store, stroke-risk ML model and this website.",
+      "h1": "Projects",
+      "lead": "Evidence of skills. Links are shown only where publishing them is safe.",
+      "sections": [
+        {
+          "heading": "Own product",
+          "items": [
+            {
+              "title": "Brickly",
+              "meta": "Startup · founder · in development",
+              "text": "A construction and renovation app that brings clients, craftsmen, contractor teams and building-material stores into one place: role-based screens, catalogues, contracts and a demo 3D room planner with a cost estimate.",
+              "tags": ["Next.js", "React", "Tailwind CSS", "SQLite", "Three.js"]
+            }
+          ]
+        },
+        {
+          "heading": "Course projects",
+          "items": [
+            {
+              "title": "Smart Campus room availability",
+              "meta": "AI-Driven Software Engineering",
+              "text": "A room catalogue with capacity and equipment filters and booking-time validation, covered by automated tests and improved step by step with AI agents.",
+              "tags": ["JavaScript", "Node test runner", "AI agents"]
+            },
+            {
+              "title": "Databridge online store",
+              "meta": "Web Development · team project",
+              "text": "Product browsing, cart, registration, login and profile editing.",
+              "tags": ["Angular", "TypeScript", "Django REST Framework", "JWT"]
+            },
+            {
+              "title": "Stroke-risk prediction",
+              "meta": "Machine Learning · final project",
+              "text": "An end-to-end notebook from exploratory analysis to a reusable prediction function, focused on finding high-risk patients early.",
+              "tags": ["Python", "pandas", "scikit-learn", "imbalanced-learn"]
+            },
+            {
+              "title": "This website",
+              "meta": "Software Engineering · TSIS #01",
+              "text": "A three-language static site generated from JSON content by a dependency-free Node.js build script, tested automatically and hosted on InfinityFree.",
+              "tags": ["HTML", "CSS", "JavaScript", "Node.js"],
+              "link": { "href": "https://github.com/waviz12/personal-website", "label": "Source code on GitHub" }
+            }
+          ]
+        }
+      ]
+    },
+    "life": {
+      "title": "Life",
+      "description": "Hobbies, achievements and extracurricular activities of Sakenuly Daniyar.",
+      "h1": "Life outside the classroom",
+      "lead": "Discipline in sport helps me stay consistent in study and work.",
+      "sections": [
+        {
+          "heading": "Hobbies",
+          "items": [
+            { "title": "Strength training", "text": "Gym three times a week." },
+            { "title": "Reading", "text": "I read books regularly." },
+            { "title": "Mountains", "text": "I love the mountains around Almaty and spend time there whenever I can." },
+            { "title": "Healthy lifestyle", "text": "Training, sleep and food are a system for me, not a one-off effort." }
+          ]
+        },
+        {
+          "heading": "Extracurricular activities",
+          "items": [
+            { "title": "Wrestling", "text": "Wrestling training three times a week." },
+            { "title": "Entrepreneurship", "text": "I chose the startup course and develop my own product, Brickly, outside of the required coursework." }
+          ]
+        },
+        {
+          "heading": "Achievements",
+          "items": [
+            { "title": "From idea to working prototype", "text": "Brickly has grown from an idea into a working prototype with role-based screens and a 3D planner." },
+            { "title": "Six training sessions a week", "text": "I keep a steady routine of gym and wrestling alongside full-time study." }
+          ]
+        }
+      ]
+    },
+    "plans": {
+      "title": "Plans",
+      "description": "Future study and career plans of Sakenuly Daniyar.",
+      "h1": "Plans",
+      "lead": "What I am working towards.",
+      "sections": [
+        {
+          "heading": "Near term",
+          "items": [
+            { "title": "Finish my degree", "text": "Complete the Information Systems programme at KBTU." },
+            { "title": "Launch Brickly", "text": "Take my product from prototype to its first real users." }
+          ]
+        },
+        {
+          "heading": "Long term",
+          "items": [
+            { "title": "Build businesses", "text": "Grow as an entrepreneur: develop technology products and also start traditional businesses." },
+            { "title": "Stay strong", "text": "Keep sport and a healthy lifestyle as the base for everything else." }
+          ]
+        }
+      ]
+    },
+    "contact": {
+      "title": "Contact",
+      "description": "How to contact Sakenuly Daniyar, and the website's privacy statement.",
+      "h1": "Contact",
+      "lead": "The fastest way to reach me is Telegram or LinkedIn.",
+      "linksHeading": "Professional links",
+      "links": [
+        { "label": "LinkedIn", "href": "https://www.linkedin.com/in/%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%D1%80-%D1%81%D0%B0%D0%BA%D0%B5%D0%BD%D1%83%D0%BB%D1%8B-8019093b7" },
+        { "label": "GitHub", "href": "https://github.com/waviz12" },
+        { "label": "Telegram", "href": "https://t.me/Daniyar1w" },
+        { "label": "E-mail", "href": "mailto:sakenulydaniar0@gmail.com" }
+      ],
+      "formHeading": "Write to me",
+      "formIntro": "The form does not send anything by itself: it prepares an e-mail in your own mail app.",
+      "form": {
+        "name": "Your name",
+        "email": "Your e-mail",
+        "message": "Message",
+        "submit": "Prepare e-mail",
+        "subject": "Message from your website",
+        "errors": {
+          "nameRequired": "Please enter your name.",
+          "emailRequired": "Please enter your e-mail address.",
+          "emailInvalid": "Please enter a valid e-mail address, for example name@example.com.",
+          "messageRequired": "Please write a message.",
+          "messageShort": "The message should be at least 10 characters long.",
+          "tooLong": "This field is too long."
+        },
+        "success": "Your mail app should open now. If nothing happens, write directly to sakenulydaniar0@gmail.com."
+      },
+      "privacyHeading": "Privacy statement",
+      "privacy": [
+        "This website uses no cookies, analytics, advertising or third-party scripts and fonts.",
+        "The contact form sends and stores nothing: it only opens your own mail app with a prepared message.",
+        "Your language choice is saved only in your browser (localStorage) and can be cleared at any time.",
+        "I publish only professional contacts. My phone number, address, grades and documents are intentionally not on this site."
+      ]
+    },
+    "notFound": {
+      "title": "Page not found",
+      "description": "The requested page does not exist.",
+      "h1": "Page not found",
+      "lead": "The page you are looking for does not exist or has moved.",
+      "back": "Go to the home page"
+    }
+  }
+}
