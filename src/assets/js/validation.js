@@ -70,5 +70,7 @@ export function buildMailto({ to, subject, name, email, message }) {
   const body = [crlf(message), '', clean(name), clean(email)].join('\r\n');
   // "@" is kept readable in the address; everything else is encoded.
   const address = encodeURIComponent(recipient).replace(/%40/g, '@');
-  return `mailto:${address}?subject=${encodeURIComponent(clean(subject))}&body=${encodeURIComponent(body)}`;
+    const safeSubject = clean(subject).replace(/[\r\n]+/g, ' ');
+  return `mailto:${address}?subject=${encodeURIComponent(safeSubject)}&body=${encodeURIComponent(body)}`;
+
 }

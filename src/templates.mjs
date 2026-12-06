@@ -223,8 +223,8 @@ ${langItems}
 
 function siteFooter({ t, site, year }) {
   const repo = typeof site?.repo === 'string' && site.repo.trim()
-    ? `<a href="${esc(safeUrl(site.repo))}">${esc(t.ui.repo)}</a> · `
-    : '';
+  ? `<a href="${esc(safeUrl(site.repo))}" target="_blank" rel="noopener noreferrer">${esc(t.ui.repo)}</a> · `
+  : '';
   return `<footer class="site-footer">
   <div class="container">
     <p>${esc(t.ui.footer)}</p>
@@ -366,9 +366,10 @@ function contactBody({ t }) {
   }
   const recipient = safeUrl(mail.href).slice('mailto:'.length).split('?')[0];
 
-  const links = p.links.map((link) => {
+    const links = p.links.map((link) => {
     const href = safeUrl(link.href);
-    return `      <li><span class="link-icon">${linkIcon(href)}</span><a href="${esc(href)}">${esc(link.label)}</a> <span class="link-detail">${esc(displayUrl(href))}</span></li>`;
+    const external = /^https?:/i.test(href) ? ' target="_blank" rel="noopener noreferrer"' : '';
+    return `      <li><span class="link-icon">${linkIcon(href)}</span><a href="${esc(href)}"${external}>${esc(link.label)}</a> <span class="link-detail">${esc(displayUrl(href))}</span></li>`;
   }).join('\n');
 
   const privacy = p.privacy.map((line) => `      <li>${esc(line)}</li>`).join('\n');
@@ -485,7 +486,7 @@ ${buttons}
   return htmlDocument({
     lang: 'en',
     title: `${LANGUAGES.map((code) => contents[code].ui.chooseLanguage).join(' · ')} — ${contents.en.owner}`,
-    description: contents.en.pages.index.description,
+    description: 'Choose Kazakh, Russian or English to explore Sakenuly Daniyar’s personal website.',
     assets: '',
     headLinks: base ? `<link rel="canonical" href="${esc(`${base}/`)}">\n` : '',
     scripts: '<script src="assets/js/root.js"></script>\n',

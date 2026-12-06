@@ -5,6 +5,10 @@
     "short": "ҚАЗ",
     "locale": "kk_KZ"
   },
+    "site": {
+    "url": "https://sakenulydaniyar.kesug.com",
+    "repo": "https://github.com/waviz12/personal-website"
+  },
   "owner": "Сәкенұлы Данияр",
   "ui": {
     "skip": "Негізгі мазмұнға өту",

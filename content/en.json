@@ -5,6 +5,10 @@
     "short": "EN",
     "locale": "en_US"
   },
+    "site": {
+    "url": "https://sakenulydaniyar.kesug.com",
+    "repo": "https://github.com/waviz12/personal-website"
+  },
   "owner": "Sakenuly Daniyar",
   "ui": {
     "skip": "Skip to main content",

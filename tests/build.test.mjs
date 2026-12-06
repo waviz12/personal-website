@@ -24,8 +24,9 @@ import {
   resolveLocal,
   textContent,
 } from './helpers.mjs';
-
-const MAX_PAGE_WEIGHT = 150 * 1024; // NFR-06: < 150 KB per page, including its CSS and JS
+const MAX_PAGE_CODE_WEIGHT  = 100 * 1024; // NFR-06: HTML + CSS + JS per page < 100 KB
+const MAX_PHOTO_WEIGHT      =  80 * 1024; // NFR-06: each photo WebP ≤ 80 KB
+const MAX_PAGE_TOTAL_WEIGHT = 250 * 1024; // NFR-06: page + all photos < 250 KB
 const content = Object.fromEntries(LANGS.map((lang) => [lang, readContent(lang)]));
 
 /** Folder language of a page ('en/contact.html' -> 'en'), or null for the root and 404 pages. */
@@ -227,18 +228,66 @@ describe('page weight (NFR-06)', () => {
     return [...seen];
   }
 
-  test('each page + its CSS/JS/icons is smaller than 150 KB', (t) => {
+    test('each page: HTML + CSS + JS < 100 KB (NFR-06)', (t) => {
+    const problems = [];
+    let heaviest = { file: '', bytes: 0 };
+    for (const file of ALL_PAGES) {
+      const resources = pageResources(file, readPage(file));
+      const code = resources.filter((r) => !/^assets\/img\/.+\.webp$/i.test(r));
+      const missing = code.filter((r) => !existsWithExactCase(r));
+      for (const r of missing) problems.push(`${file}: resource dist/${r} is missing`);
+      const bytes = distSize(file) + code.filter((r) => !missing.includes(r)).reduce((sum, r) => sum + distSize(r), 0);
+      if (bytes >= MAX_PAGE_CODE_WEIGHT) problems.push(`${file}: ${(bytes / 1024).toFixed(1)} KB (${code.join(', ')})`);
+      if (bytes > heaviest.bytes) heaviest = { file, bytes };
+    }
+    t.diagnostic(`heaviest code page: ${heaviest.file} = ${(heaviest.bytes / 1024).toFixed(1)} KB of ${MAX_PAGE_CODE_WEIGHT / 1024} KB`);
+    assertNoProblems(problems, 'page code weight');
+  });
+
+  test('photos: WebP ≤ 80 KB with width/height, lazy-loaded except Home portrait (NFR-06)', (t) => {
+    const problems = [];
+    for (const file of ALL_PAGES) {
+      const html = readPage(file);
+      for (const tag of findTags(html, 'img')) {
+        const src = tag.attrs.src ?? '';
+        if (!src || isExternalUrl(src)) continue;
+        const local = resolveLocal(file, src).file;
+        const filename = local.split('/').pop();
+        if (!filename.toLowerCase().endsWith('.webp')) {
+          problems.push(`${file}: ${filename} is not WebP`);
+          continue;
+        }
+        if (!existsWithExactCase(local)) {
+          problems.push(`${file}: dist/${local} is missing`);
+          continue;
+        }
+        const bytes = distSize(local);
+        if (bytes > MAX_PHOTO_WEIGHT) problems.push(`${local}: ${(bytes / 1024).toFixed(1)} KB > ${MAX_PHOTO_WEIGHT / 1024} KB`);
+        const w = Number(tag.attrs.width);
+        const h = Number(tag.attrs.height);
+        if (!Number.isInteger(w) || w <= 0) problems.push(`${file}: ${filename} missing/invalid width`);
+        if (!Number.isInteger(h) || h <= 0) problems.push(`${file}: ${filename} missing/invalid height`);
+        if (!tag.attrs.alt) problems.push(`${file}: ${filename} missing alt`);
+        const isHomePortrait = filename === 'portrait.webp' && /\/index\.html$/.test(file);
+        const expectedLoading = isHomePortrait ? 'eager' : 'lazy';
+        if (tag.attrs.loading !== expectedLoading) problems.push(`${file}: ${filename} loading="${tag.attrs.loading ?? '(none)'}", expected "${expectedLoading}"`);
+      }
+    }
+    assertNoProblems(problems, 'photos');
+  });
+
+  test('each page including photos < 250 KB (NFR-06)', (t) => {
     const problems = [];
     let heaviest = { file: '', bytes: 0 };
     for (const file of ALL_PAGES) {
       const resources = pageResources(file, readPage(file));
       const missing = resources.filter((r) => !existsWithExactCase(r));
-      for (const r of missing) problems.push(`${file}: resource dist/${r} is missing, size unknown`);
+      for (const r of missing) problems.push(`${file}: resource dist/${r} is missing`);
       const bytes = distSize(file) + resources.filter((r) => !missing.includes(r)).reduce((sum, r) => sum + distSize(r), 0);
-      if (bytes >= MAX_PAGE_WEIGHT) problems.push(`${file}: ${(bytes / 1024).toFixed(1)} KB (${resources.join(', ')})`);
+      if (bytes >= MAX_PAGE_TOTAL_WEIGHT) problems.push(`${file}: ${(bytes / 1024).toFixed(1)} KB (${resources.join(', ')})`);
       if (bytes > heaviest.bytes) heaviest = { file, bytes };
     }
-    t.diagnostic(`heaviest page: ${heaviest.file} = ${(heaviest.bytes / 1024).toFixed(1)} KB of ${MAX_PAGE_WEIGHT / 1024} KB`);
-    assertNoProblems(problems, 'page weight');
+    t.diagnostic(`heaviest page total: ${heaviest.file} = ${(heaviest.bytes / 1024).toFixed(1)} KB of ${MAX_PAGE_TOTAL_WEIGHT / 1024} KB`);
+    assertNoProblems(problems, 'page total weight');
   });
 });
