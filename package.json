@@ -1,0 +1,17 @@
+{
+  "name": "personal-website",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Three-language (kk/ru/en) static personal website of Sakenuly Daniyar, generated from JSON by a dependency-free Node.js script.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node src/build.mjs",
+    "test": "node src/build.mjs && node --test tests/*.test.mjs",
+    "serve": "python3 -m http.server 8080 --directory dist",
+    "release": "npm test && rm -rf release && mkdir -p release && cd dist && zip -qr ../release/site.zip ."
+  }
+}
