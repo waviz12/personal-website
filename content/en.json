@@ -1,5 +1,10 @@
 {
-  "meta": { "lang": "en", "label": "English", "short": "EN", "locale": "en_US" },
+  "meta": {
+    "lang": "en",
+    "label": "English",
+    "short": "EN",
+    "locale": "en_US"
+  },
   "owner": "Sakenuly Daniyar",
   "ui": {
     "skip": "Skip to main content",
@@ -7,7 +12,7 @@
     "close": "Close menu",
     "languageLabel": "Choose language",
     "navLabel": "Main navigation",
-    "footer": "Built with an AI coding assistant and reviewed by me. No cookies, no trackers.",
+    "footer": "Built with an AI coding assistant and reviewed by me. No trackers or analytics.",
     "repo": "Source code",
     "explore": "Explore",
     "chooseLanguage": "Choose your language",
@@ -55,7 +60,12 @@
               "title": "Kazakh-British Technical University (KBTU)",
               "meta": "Almaty · Bachelor's programme · 3rd year",
               "text": "I study Information Systems: how organisations collect, store and use data, and how software that supports them is analysed, designed, built and tested.",
-              "tags": ["Information Systems", "Software engineering", "Databases", "Business analysis"]
+              "tags": [
+                "Information Systems",
+                "Software engineering",
+                "Databases",
+                "Business analysis"
+              ]
             }
           ]
         },
@@ -130,7 +140,13 @@
               "title": "Brickly",
               "meta": "Startup · founder · in development",
               "text": "A construction and renovation app that brings clients, craftsmen, contractor teams and building-material stores into one place: role-based screens, catalogues, contracts and a demo 3D room planner with a cost estimate.",
-              "tags": ["Next.js", "React", "Tailwind CSS", "SQLite", "Three.js"]
+              "tags": [
+                "Next.js",
+                "React",
+                "Tailwind CSS",
+                "SQLite",
+                "Three.js"
+              ]
             }
           ]
         },
@@ -141,26 +157,48 @@
               "title": "Smart Campus room availability",
               "meta": "AI-Driven Software Engineering",
               "text": "A room catalogue with capacity and equipment filters and booking-time validation, covered by automated tests and improved step by step with AI agents.",
-              "tags": ["JavaScript", "Node test runner", "AI agents"]
+              "tags": [
+                "JavaScript",
+                "Node test runner",
+                "AI agents"
+              ]
             },
             {
               "title": "Databridge online store",
               "meta": "Web Development · team project",
               "text": "Product browsing, cart, registration, login and profile editing.",
-              "tags": ["Angular", "TypeScript", "Django REST Framework", "JWT"]
+              "tags": [
+                "Angular",
+                "TypeScript",
+                "Django REST Framework",
+                "JWT"
+              ]
             },
             {
               "title": "Stroke-risk prediction",
               "meta": "Machine Learning · final project",
               "text": "An end-to-end notebook from exploratory analysis to a reusable prediction function, focused on finding high-risk patients early.",
-              "tags": ["Python", "pandas", "scikit-learn", "imbalanced-learn"]
+              "tags": [
+                "Python",
+                "pandas",
+                "scikit-learn",
+                "imbalanced-learn"
+              ]
             },
             {
               "title": "This website",
               "meta": "Software Engineering · TSIS #01",
               "text": "A three-language static site generated from JSON content by a dependency-free Node.js build script, tested automatically and hosted on InfinityFree.",
-              "tags": ["HTML", "CSS", "JavaScript", "Node.js"],
-              "link": { "href": "https://github.com/waviz12/personal-website", "label": "Source code on GitHub" }
+              "tags": [
+                "HTML",
+                "CSS",
+                "JavaScript",
+                "Node.js"
+              ],
+              "link": {
+                "href": "https://github.com/waviz12/personal-website",
+                "label": "Source code on GitHub"
+              }
             }
           ]
         }
@@ -175,24 +213,48 @@
         {
           "heading": "Hobbies",
           "items": [
-            { "title": "Strength training", "text": "Gym three times a week." },
-            { "title": "Reading", "text": "I read books regularly." },
-            { "title": "Mountains", "text": "I love the mountains around Almaty and spend time there whenever I can." },
-            { "title": "Healthy lifestyle", "text": "Training, sleep and food are a system for me, not a one-off effort." }
+            {
+              "title": "Strength training",
+              "text": "Gym three times a week."
+            },
+            {
+              "title": "Reading",
+              "text": "I read books regularly."
+            },
+            {
+              "title": "Mountains",
+              "text": "I love the mountains around Almaty and spend time there whenever I can."
+            },
+            {
+              "title": "Healthy lifestyle",
+              "text": "Training, sleep and food are a system for me, not a one-off effort."
+            }
           ]
         },
         {
           "heading": "Extracurricular activities",
           "items": [
-            { "title": "Wrestling", "text": "Wrestling training three times a week." },
-            { "title": "Entrepreneurship", "text": "I chose the startup course and develop my own product, Brickly, outside of the required coursework." }
+            {
+              "title": "Wrestling",
+              "text": "Wrestling training three times a week."
+            },
+            {
+              "title": "Entrepreneurship",
+              "text": "I chose the startup course and develop my own product, Brickly, outside of the required coursework."
+            }
           ]
         },
         {
           "heading": "Achievements",
           "items": [
-            { "title": "From idea to working prototype", "text": "Brickly has grown from an idea into a working prototype with role-based screens and a 3D planner." },
-            { "title": "Six training sessions a week", "text": "I keep a steady routine of gym and wrestling alongside full-time study." }
+            {
+              "title": "From idea to working prototype",
+              "text": "Brickly has grown from an idea into a working prototype with role-based screens and a 3D planner."
+            },
+            {
+              "title": "Six training sessions a week",
+              "text": "I keep a steady routine of gym and wrestling alongside full-time study."
+            }
           ]
         }
       ]
@@ -206,15 +268,27 @@
         {
           "heading": "Near term",
           "items": [
-            { "title": "Finish my degree", "text": "Complete the Information Systems programme at KBTU." },
-            { "title": "Launch Brickly", "text": "Take my product from prototype to its first real users." }
+            {
+              "title": "Finish my degree",
+              "text": "Complete the Information Systems programme at KBTU."
+            },
+            {
+              "title": "Launch Brickly",
+              "text": "Take my product from prototype to its first real users."
+            }
           ]
         },
         {
           "heading": "Long term",
           "items": [
-            { "title": "Build businesses", "text": "Grow as an entrepreneur: develop technology products and also start traditional businesses." },
-            { "title": "Stay strong", "text": "Keep sport and a healthy lifestyle as the base for everything else." }
+            {
+              "title": "Build businesses",
+              "text": "Grow as an entrepreneur: develop technology products and also start traditional businesses."
+            },
+            {
+              "title": "Stay strong",
+              "text": "Keep sport and a healthy lifestyle as the base for everything else."
+            }
           ]
         }
       ]
@@ -226,10 +300,22 @@
       "lead": "The fastest way to reach me is Telegram or LinkedIn.",
       "linksHeading": "Professional links",
       "links": [
-        { "label": "LinkedIn", "href": "https://www.linkedin.com/in/%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%D1%80-%D1%81%D0%B0%D0%BA%D0%B5%D0%BD%D1%83%D0%BB%D1%8B-8019093b7" },
-        { "label": "GitHub", "href": "https://github.com/waviz12" },
-        { "label": "Telegram", "href": "https://t.me/Daniyar1w" },
-        { "label": "E-mail", "href": "mailto:sakenulydaniar0@gmail.com" }
+        {
+          "label": "LinkedIn",
+          "href": "https://www.linkedin.com/in/%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%D1%80-%D1%81%D0%B0%D0%BA%D0%B5%D0%BD%D1%83%D0%BB%D1%8B-8019093b7"
+        },
+        {
+          "label": "GitHub",
+          "href": "https://github.com/waviz12"
+        },
+        {
+          "label": "Telegram",
+          "href": "https://t.me/Daniyar1w"
+        },
+        {
+          "label": "E-mail",
+          "href": "mailto:sakenulydaniar0@gmail.com"
+        }
       ],
       "formHeading": "Write to me",
       "formIntro": "The form does not send anything by itself: it prepares an e-mail in your own mail app.",
@@ -251,7 +337,7 @@
       },
       "privacyHeading": "Privacy statement",
       "privacy": [
-        "This website uses no cookies, analytics, advertising or third-party scripts and fonts.",
+        "This website itself sets no cookies and uses no analytics, advertising or third-party scripts and fonts. The free hosting provider (InfinityFree) adds one technical anti-bot cookie.",
         "The contact form sends and stores nothing: it only opens your own mail app with a prepared message.",
         "Your language choice is saved only in your browser (localStorage) and can be cleared at any time.",
         "I publish only professional contacts. My phone number, address, grades and documents are intentionally not on this site."

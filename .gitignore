@@ -4,3 +4,4 @@ release/
 .DS_Store
 *.log
 .env
+docs/ai-evidence/raw/
