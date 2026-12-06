@@ -1,0 +1,34 @@
+flowchart LR
+    subgraph Repo["Git repository (GitHub)"]
+        direction TB
+        C["«data» content/kk.json · ru.json · en.json"]
+        CFG["«config» site.config.json"]
+        T["«module» src/templates.mjs<br/>esc() · safeUrl() · layout() · page renderers"]
+        BLD["«script» src/build.mjs<br/>load → check key parity → render → copy"]
+        A["«assets» css/style.css · js/main.js · js/root.js<br/>js/validation.js · js/contact.js"]
+        S["«static» .htaccess · favicon.svg · robots.txt"]
+        TST["«tests» tests/*.test.mjs (node:test)"]
+    end
+    subgraph Dist["dist/ (release zip)"]
+        P["kk/ ru/ en/ × 7 pages<br/>index.html · 404.html"]
+    end
+    subgraph Host["InfinityFree hosting (HTTPS)"]
+        HT["htdocs/ + Apache .htaccess"]
+    end
+    subgraph Browser["Visitor's browser"]
+        UI["HTML + CSS"]
+        JS["main.js · contact.js → validation.js"]
+        LS[("localStorage: lang")]
+    end
+    C --> BLD
+    CFG --> BLD
+    T --> BLD
+    A --> BLD
+    S --> BLD
+    BLD --> P
+    TST -. verifies .-> P
+    TST -. unit tests .-> A
+    P -->|upload via File Manager| HT
+    HT -->|HTTPS| UI
+    UI --> JS
+    JS --> LS

@@ -1,0 +1,66 @@
+classDiagram
+    class ContentFile {
+      +meta: Meta
+      +owner: string
+      +ui: UiStrings
+      +nav: Map~PageId,string~
+      +pages: Pages
+    }
+    class Page {
+      +title: string
+      +description: string
+      +h1: string
+      +lead: string
+    }
+    class SectionPage {
+      +sections: Section[]
+    }
+    class Section {
+      +heading: string
+      +items: Item[]
+    }
+    class Item {
+      +title: string
+      +meta?: string
+      +text: string
+      +tags?: string[]
+      +link?: Link
+    }
+    class ContactPage {
+      +links: Link[]
+      +form: FormStrings
+      +privacy: string[]
+    }
+    class Templates {
+      +esc(value) string
+      +safeUrl(href) string
+      +layout(lang, pageId, body) string
+      +renderHome(t) string
+      +renderSections(t, pageId) string
+      +renderContact(t) string
+      +renderRoot(all) string
+      +render404(all) string
+    }
+    class Build {
+      +loadContent() ContentFile[]
+      +assertSameKeys(a, b)
+      +writePages()
+      +copyAssets()
+    }
+    class Validation {
+      +validateContact(values) Result
+      +buildMailto(parts) string
+    }
+    class ContactController {
+      +init(form)
+      -showErrors(errors)
+      -onSubmit(event)
+    }
+    Page <|-- SectionPage
+    Page <|-- ContactPage
+    SectionPage "1" *-- "many" Section
+    Section "1" *-- "many" Item
+    ContentFile "1" *-- "many" Page
+    Build ..> ContentFile : reads 3
+    Build ..> Templates : uses
+    ContactController ..> Validation : uses
